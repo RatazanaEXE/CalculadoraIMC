@@ -26,36 +26,38 @@ public class Calculadora extends Application {
         Button botaoParaCalcular = new Button("Calcular IMC");
 
         botaoParaCalcular.setOnAction(e -> {
+            try{
+                double peso = Double.parseDouble(campoPeso.getText().replace(',','.'));
+                double altura = Double.parseDouble(campoAltura.getText().replace(',','.'));
+                double imc = peso / (altura * altura);
 
-            double peso = Double.parseDouble(campoPeso.getText());
-            double altura = Double.parseDouble(campoAltura.getText());
 
-            double imc = peso / (altura * altura);
+                if (imc <= 18.5) {
+                    etiquetaResultado.setText("Abaixo do peso");
+                }
 
-            if (imc <= 18.5) {
-                etiquetaResultado.setText("Abaixo do peso");
-            }
+                else if (imc <= 25) {
+                    etiquetaResultado.setText("Peso normal");
+                }
 
-            if (imc >= 18.6 && imc <= 25) {
-                etiquetaResultado.setText("Peso normal");
-            }
+                else if (imc <= 29.9) {
+                    etiquetaResultado.setText("Sobrepeso");
+                }
 
-            if (imc >= 25.01 && imc <= 29.9) {
-                etiquetaResultado.setText("Sobrepeso");
-            }
+                else if (imc <= 34.9) {
+                    etiquetaResultado.setText("Obesidade grau 1");
+                }
 
-            if (imc >= 30 && imc <= 34.9) {
-                etiquetaResultado.setText("Obesidade grau 1");
-            }
+                else if (imc <= 39.9) {
+                    etiquetaResultado.setText("Obesidade grau 2");
+                }
 
-            if (imc >= 35 && imc <= 39.9) {
-                etiquetaResultado.setText("Obesidade grau 2");
-            }
-
-            if (imc >= 40) {
-                etiquetaResultado.setText("Obesidade grau 3");
-            }
-        });
+                else {
+                    etiquetaResultado.setText("Obesidade grau 3");
+                }
+            }  catch (NumberFormatException ex){
+            etiquetaResultado.setText("Insira numero válidos");
+        }});
 
         VBox layout = new VBox(
                 etiquetaPeso,
